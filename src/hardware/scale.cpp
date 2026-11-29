@@ -1,3 +1,6 @@
+// WT32-SC01 Plus only. The Tab5 build uses scale_weight_i2c.cpp.
+#if !defined(BOARD_TAB5)
+
 #include "scale.h"
 
 #include <Adafruit_NAU7802.h>
@@ -71,3 +74,5 @@ bool scaleHardwareAvailable() {
 int32_t scaleHardwareReadRaw() {
   return nau.read();
 }
+
+#endif  // !BOARD_TAB5

@@ -174,7 +174,31 @@ void appSetup() {
   displayPowerInit();
   screenshotBegin();
 
+#if defined(BOARD_TAB5)
+  // The units are either on the M5-Bus plug (the built scale) or on Port A
+  // (the bench). Whichever pair of pins has the reader or the weight unit
+  // answering is the bus. The units have only just been given their 5 V and the
+  // weight unit's processor takes a moment to start, hence the patience.
+  {
+    bool on_plug = false;
+    I2C_EXT.begin(hw_pins::I2C_BUS_SDA, hw_pins::I2C_BUS_SCL, 100000);
+    for (int attempt = 0; attempt < 8 && !on_plug; attempt++) {
+      for (uint8_t addr : {(uint8_t)I2C_ADDR_PN532, (uint8_t)I2C_ADDR_NAU7802}) {
+        I2C_EXT.beginTransmission(addr);
+        if (I2C_EXT.endTransmission() == 0) on_plug = true;
+      }
+      if (!on_plug) delay(80);
+    }
+    if (!on_plug) {
+      I2C_EXT.end();
+      I2C_EXT.begin(hw_pins::I2C_EXT_SDA, hw_pins::I2C_EXT_SCL, 100000);
+    }
+    Serial.printf("I2C_EXT on %s\n", on_plug ? "the M5-Bus plug (G48/G4)" : "Port A (G53/G54)");
+    logSDf("I2C_EXT on %s", on_plug ? "the M5-Bus plug (G48/G4)" : "Port A (G53/G54)");
+  }
+#else
   I2C_EXT.begin(hw_pins::I2C_EXT_SDA, hw_pins::I2C_EXT_SCL, 100000);
+#endif
 
   // Who is actually out there, before anything tries to talk to a chip. Both
   // drivers report "not found" the same way whether the module is broken,

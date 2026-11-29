@@ -45,7 +45,11 @@ static void addService() {
   s_service_added = true;
   MDNS.addServiceTxt("http", "tcp", "fw",    FW_VERSION);
   MDNS.addServiceTxt("http", "tcp", "id",    wifiManagerDeviceId());
+#if defined(BOARD_TAB5)
+  MDNS.addServiceTxt("http", "tcp", "model", "M5Stack-Tab5");
+#else
   MDNS.addServiceTxt("http", "tcp", "model", "WT32-SC01-Plus");
+#endif
   MDNS.addServiceTxt("http", "tcp", "backend", backendName());
   s_txt_backend = (int)backendMode();
 }

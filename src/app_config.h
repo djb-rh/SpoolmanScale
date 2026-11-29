@@ -68,8 +68,15 @@
 
 // The two chips on I2C_EXT. Named because a bare 0x2A stood in three files and
 // meant nothing to anyone reading a bus scan.
+#if defined(BOARD_TAB5)
+// On the Tab5 the names stand for the reader and the scale ADC, whatever they
+// are: an M5 RFID2 (WS1850S) and an M5 Weight I2C unit.
+#define I2C_ADDR_PN532      0x28
+#define I2C_ADDR_NAU7802    0x26
+#else
 #define I2C_ADDR_PN532      0x24
 #define I2C_ADDR_NAU7802    0x2A
+#endif
 
 // What a calibration is allowed to produce. A failed I2C read comes back as
 // all ones through Adafruit_BusIO, so an absent ADC delivers a sample of -1

@@ -1,3 +1,7 @@
+// The NimBLE-Arduino build. NimBLE-Arduino 2.5.1 does not build for the
+// ESP32-P4, so the Tab5 uses ble_service_off.cpp for now.
+#if !defined(BOARD_TAB5)
+
 #include "services/ble_service.h"
 #include "services/ble_discovery.h"
 
@@ -765,3 +769,5 @@ BleWriteResult bleTalkClose() {
   crumbSet("loop");
   return BLE_WRITE_OK;
 }
+
+#endif  // !BOARD_TAB5

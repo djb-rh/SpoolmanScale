@@ -9,7 +9,13 @@ int     dim_timeout_ms  = DIM_TIMEOUT_DEFAULT;
 int     off_timeout_ms  = OFF_TIMEOUT_DEFAULT;
 int     sleep_timeout_ms = SLEEP_TIMEOUT_DEFAULT;
 
+#if defined(BOARD_TAB5)
+// Port 1 is the Tab5's internal bus (touch, IO expanders, PMIC), which M5Unified
+// drives through its own driver, so the units get port 0.
+TwoWire I2C_EXT   = TwoWire(0);
+#else
 TwoWire I2C_EXT   = TwoWire(1);
+#endif
 
 char cfg_wifi_ssid[33]     = "";
 char cfg_wifi_password[65] = "";

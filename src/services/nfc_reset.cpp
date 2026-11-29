@@ -47,6 +47,9 @@ bool nfcResetVerified() { return s_verified; }
 
 bool nfcResetSelfTest() {
   const int8_t wire = hw_pins::PN532_RESET_WIRE;
+  // No reset line to test on a board without a PN532 (the Tab5's RFID2 is
+  // reset over I2C).
+  if (wire < 0) return false;
 
   // Open drain: the pin sinks and never sources, so on a device that still has
   // the wire on the module's output there is no contention to speak of.
@@ -85,6 +88,7 @@ void nfcReaderNoteRecovery() {
 }
 
 bool nfcResetHintDue() {
+  if (hw_pins::PN532_RESET_WIRE < 0) return false;   // no wire to move
   if (s_verified) return false;   // nothing left to tell them
   if (s_never)    return false;
   if (!s_recovery) return false;  // the modification would buy them nothing yet

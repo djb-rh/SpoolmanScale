@@ -1,3 +1,6 @@
+// WT32-SC01 Plus only. The Tab5 build uses nfc_mfrc522.cpp.
+#if !defined(BOARD_TAB5)
+
 #include "nfc.h"
 
 #include <Adafruit_PN532.h>
@@ -124,3 +127,5 @@ bool nfcReadNtagPage(uint8_t page, uint8_t* data) {
 bool nfcWriteNtagPage(uint8_t page, uint8_t* data) {
   return nfc && nfc->ntag2xx_WritePage(page, data);
 }
+
+#endif  // !BOARD_TAB5

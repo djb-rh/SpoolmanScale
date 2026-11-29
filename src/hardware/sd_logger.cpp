@@ -603,8 +603,10 @@ void initSD() {
   // Before the card is looked at, so the boot block already knows whether it
   // is allowed to write.
   loadLogSettings();
-  spiSD.begin(hw_pins::SD_SCK, hw_pins::SD_MISO, hw_pins::SD_MOSI, hw_pins::SD_CS);
-  if (SD.begin(hw_pins::SD_CS, spiSD)) {
+  // A board without an SPI card slot (the Tab5's is SDMMC) has SD_CS < 0.
+  if (hw_pins::SD_CS >= 0 &&
+      (spiSD.begin(hw_pins::SD_SCK, hw_pins::SD_MISO, hw_pins::SD_MOSI, hw_pins::SD_CS),
+       SD.begin(hw_pins::SD_CS, spiSD))) {
     sd_available = true;
     uint8_t cardType = SD.cardType();
     const char* typeStr = "UNKNOWN";

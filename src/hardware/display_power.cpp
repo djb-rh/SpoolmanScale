@@ -86,11 +86,26 @@ void handlePowerManagement() {
   // into deep sleep right after booting.
   if (sleep_timeout_ms > 0 && !tag_present &&
       elapsed >= (unsigned long)sleep_timeout_ms) {
+#if defined(BOARD_TAB5)
+    // No deep sleep on the Tab5: the touch controller is not a wake source
+    // the P4 can use, so the device would only come back from the power
+    // button. The backlight goes off instead and everything keeps running.
+    // The same state as the screen-off timeout below, so a touch or a
+    // spool set down wakes it through resetActivityTimer().
+    if (!is_off) {
+      Serial.println("Sleep timeout: backlight off (Tab5 has no deep sleep)");
+      logSD("Sleep timeout: backlight off");
+      displayBacklightOff();
+      is_off = true;
+      is_dimmed = true;
+    }
+#else
     Serial.println("Deep sleep...");
     logSD("Deep sleep: entering");
     displayPrepareDeepSleep();
     delay(100);
     esp_deep_sleep_start();
+#endif
   }
 
   // Dim to the lowest the panel is driven at, not to a fixed level of its own.

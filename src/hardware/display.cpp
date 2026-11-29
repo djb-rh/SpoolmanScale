@@ -1,3 +1,6 @@
+// WT32-SC01 Plus only. The Tab5 build uses display_tab5.cpp.
+#if !defined(BOARD_TAB5)
+
 #include "display.h"
 
 #include "app_config.h"
@@ -341,3 +344,5 @@ void displayPrepareDeepSleep() {
   gpio_deep_sleep_hold_en();
   esp_sleep_enable_ext0_wakeup((gpio_num_t)hw_pins::TOUCH_INT, 0);
 }
+
+#endif  // !BOARD_TAB5
