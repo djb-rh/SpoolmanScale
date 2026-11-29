@@ -153,7 +153,8 @@ static void showPlan() {
     case TFS_NOT_NEEDED:    showStatus(T(STR_TAGNEW_BAMBUDDY), UI_COL_INK_SOFT, true);      break;
     case TFS_NEEDS_CATALOG: showStatus(T(STR_TAGNEW_NEEDS_CATALOG), UI_COL_WARN, false);    break;
     default:
-      snprintf(buf, sizeof(buf), T(STR_TAGNEW_FAILED), s_plan.http_code);
+      if (s_plan.no_density) snprintf(buf, sizeof(buf), "%s", T(STR_TAGNEW_NO_DENSITY));
+      else snprintf(buf, sizeof(buf), T(STR_TAGNEW_FAILED), s_plan.http_code);
       showStatus(buf, UI_COL_BAD_TEXT, false);
       break;
   }

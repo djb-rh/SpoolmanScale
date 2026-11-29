@@ -17,12 +17,20 @@
 // The base type: block 2 when it read, otherwise the material up to its
 // first separator ("PETG HF" -> "PETG").
 static void baseMaterial(char* out, size_t out_size) {
-  if (g_tag.filament_type[0]) { snprintf(out, out_size, "%s", g_tag.filament_type); return; }
-  size_t head = 0;
-  while (g_tag.material[head] && g_tag.material[head] != ' ' && g_tag.material[head] != '-') head++;
-  if (head >= out_size) head = out_size - 1;
-  memcpy(out, g_tag.material, head);
-  out[head] = '\0';
+  if (g_tag.filament_type[0]) {
+    snprintf(out, out_size, "%s", g_tag.filament_type);
+  } else {
+    size_t head = 0;
+    while (g_tag.material[head] && g_tag.material[head] != ' ' && g_tag.material[head] != '-') head++;
+    if (head >= out_size) head = out_size - 1;
+    memcpy(out, g_tag.material, head);
+    out[head] = '\0';
+  }
+  // "TPU for AMS" carries the type "TPU-AMS" on its tag. The filament
+  // databases and Spoolman's material list file it under plain TPU, with
+  // "For AMS" as the product line. Left as the tag spells it, the database
+  // entry is not found and nothing knows a density, so no filament is made.
+  if (strcasecmp(out, "TPU-AMS") == 0) snprintf(out, out_size, "TPU");
 }
 
 // A gradient or dual colour spool as the catalog knows it: every colour (the

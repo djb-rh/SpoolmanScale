@@ -154,6 +154,9 @@ struct TagFilamentPlan {
   int   extruder_temp;
   int   bed_temp;
   int   http_code;          // TFS_FAILED
+  // TFS_FAILED without the server having failed: Spoolman requires a density
+  // and none is known for the material, so http_code is 0 and says nothing.
+  bool  no_density;
   // A tag's filament the database knows (TFS_CREATE_DB from a tag): the
   // entry, for the card to merge in and compare (tag_db_match.h).
   bool       db_found;

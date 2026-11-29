@@ -300,6 +300,29 @@ static float materialDensity(const char* base_url, const char* material) {
   return 0.0f;
 }
 
+// A density for the material by any road: the database's filaments of exactly
+// this material, Spoolman's material list, then the same two for the base type
+// in front of the first separator ("TPU-AMS" -> "TPU", "PETG HF" -> "PETG").
+// A special grade is a little off its base type's density, which only moves
+// the length Spoolman works out; without any density there is no filament.
+static float anyDensity(const char* base_url, const char* vendor, const char* material) {
+  float d = databaseDensity(base_url, vendor, material);
+  if (d <= 0.0f) d = materialDensity(base_url, material);
+  if (d > 0.0f) return d;
+  char base[32];
+  size_t head = 0;
+  while (material[head] && material[head] != ' ' && material[head] != '-' && head < sizeof(base) - 1) {
+    base[head] = material[head];
+    head++;
+  }
+  base[head] = '\0';
+  if (head == 0 || material[head] == '\0') return 0.0f;   // no shorter name to try
+  d = databaseDensity(base_url, vendor, base);
+  if (d <= 0.0f) d = materialDensity(base_url, base);
+  if (d > 0.0f) logSDf("Spoolman: density of %s taken from %s (%.2f)", material, base, d);
+  return d;
+}
+
 // The vendor's id, 0 when the inventory has none yet; -1 when the server
 // could not be asked, its code in the plan.
 static int findVendor(const char* base_url, const char* vendor, TagFilamentPlan* plan) {
@@ -344,11 +367,11 @@ static bool planExisting(const char* base_url, const TagCreateInput& in, TagFila
 // colour), and only with a density, which Spoolman requires.
 static void planFromTag(const char* base_url, const TagCreateInput& in, TagFilamentPlan* plan) {
   if (!in.names_known || (!in.color_count && !in.clear)) { plan->state = TFS_NEEDS_CATALOG; return; }
-  plan->density = databaseDensity(base_url, in.vendor, in.material);
-  if (plan->density <= 0.0f) plan->density = materialDensity(base_url, in.material);
+  plan->density = anyDensity(base_url, in.vendor, in.material);
   if (plan->density <= 0.0f) {
     logSDf("Spoolman: no density known for %s, filament not created", in.material);
     plan->state = TFS_FAILED;
+    plan->no_density = true;
     return;
   }
   tagCreateSpoolmanName(in, plan->name, sizeof(plan->name));
@@ -369,11 +392,11 @@ void spoolmanPlanTagFilament(const char* base_url, const TagCreateInput& in,
   if (plan->vendor_id < 0) { plan->state = TFS_FAILED; return; }
   // Spoolman requires a density; a picked entry without one borrows it the
   // way a filament from a tag does.
-  if (picked && plan->density <= 0.0f) plan->density = databaseDensity(base_url, in.vendor, in.material);
-  if (picked && plan->density <= 0.0f) plan->density = materialDensity(base_url, in.material);
+  if (picked && plan->density <= 0.0f) plan->density = anyDensity(base_url, in.vendor, in.material);
   if (picked && plan->density <= 0.0f) {
     logSDf("Spoolman: no density known for %s, filament not created", in.material);
     plan->state = TFS_FAILED;
+    plan->no_density = true;
     return;
   }
   if (in_db) { plan->state = TFS_CREATE_DB; return; }

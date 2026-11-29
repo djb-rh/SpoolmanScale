@@ -3238,6 +3238,9 @@ const char* const STRINGS[][3] = {
   { "Suche fehlgeschlagen (HTTP %d)",
     "Lookup failed (HTTP %d)",
     "Recherche échouée (HTTP %d)" },  // STR_TAGNEW_FAILED
+  { "Keine Dichte für dieses Material bekannt",
+    "No density known for this material",
+    "Densité inconnue pour ce matériau" },  // STR_TAGNEW_NO_DENSITY
   { "Wird angelegt ...",
     "Creating ...",
     "Création ..." },  // STR_TAGNEW_CREATING
