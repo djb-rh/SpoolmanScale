@@ -1110,6 +1110,36 @@ int backendLinkSpoolTag(const char* base_url, int spool_id, const char* uuid,
   return backendPatchSpoolTag(base_url, spool_id, uuid, timeout_ms);
 }
 
+// When the scale last put a weight on a Spoolman spool, in extra.last_weighed
+// as a UTC instant, the way last_dried is kept. A spool starts with whatever
+// weight it was created with - the label's, or a printer's rough estimate -
+// and Spoolman keeps no record of where a number came from, so without this
+// nothing can tell a measured spool from a guessed one. FilaMan and BamBuddy
+// stamp a date of their own.
+//
+// After the weight, never instead of it: a stamp that fails is logged and the
+// weight stays saved. Not written while the clock is unset. The field is made
+// on the first write to a server that lacks it, which Spoolman answers with
+// 400.
+#define LAST_WEIGHED_KEY  "last_weighed"
+
+static void stampLastWeighed(const char* base_url, int spool_id, uint32_t timeout_ms) {
+  char now_iso[32];
+  if (!nowIsoUtc(now_iso, sizeof(now_iso))) return;
+  int code = spoolmanPatchExtraField(base_url, spool_id, LAST_WEIGHED_KEY, now_iso, timeout_ms);
+  if (code == 400) {
+    const int made = spoolmanCreateSpoolField(base_url, LAST_WEIGHED_KEY, FIELD_CREATE_TIMEOUT_MS);
+    logSDf("extra fields: '%s' was missing, created on first write, HTTP %d",
+           LAST_WEIGHED_KEY, made);
+    if (backendWriteOk(made)) {
+      code = spoolmanPatchExtraField(base_url, spool_id, LAST_WEIGHED_KEY, now_iso, timeout_ms);
+    }
+  }
+  if (!backendWriteOk(code)) {
+    logSDf("%s not written for spool %d, HTTP %d", LAST_WEIGHED_KEY, spool_id, code);
+  }
+}
+
 int backendPatchSpoolRemaining(const char* base_url, int spool_id, float remaining,
                                const char* last_used_iso, const char* tag_uuid,
                                float measured_g, uint32_t timeout_ms) {
@@ -1154,10 +1184,16 @@ int backendPatchSpoolRemaining(const char* base_url, int spool_id, float remaini
         // speaks Spoolman's API without it (Spoolman itself answers an unknown
         // spool with 400 here). All of them mean "not this way", and the spool
         // still needs its weight, so fall through rather than report a failure.
-        if (!backendAnswerMeansAbsent(code)) return code;
+        if (!backendAnswerMeansAbsent(code)) {
+          if (backendWriteOk(code)) stampLastWeighed(base_url, spool_id, timeout_ms);
+          return code;
+        }
         logSDf("measure not available (HTTP %d), falling back to PATCH", code);
       }
-      return spoolmanPatchSpoolRemaining(base_url, spool_id, remaining, last_used_iso, timeout_ms);
+      const int code = spoolmanPatchSpoolRemaining(base_url, spool_id, remaining, last_used_iso,
+                                                   timeout_ms);
+      if (backendWriteOk(code)) stampLastWeighed(base_url, spool_id, timeout_ms);
+      return code;
     }
   }
 }
