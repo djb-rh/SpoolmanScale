@@ -2,16 +2,21 @@
 // driven through M5Unified/M5GFX.
 //
 // The UI is laid out for 480x320 and LVGL still renders exactly that. Every
-// strip is drawn on the 1280x720 panel at twice the size, 960x640, centred
-// with a black border, and touches are mapped back the same way. Each LVGL
-// pixel becomes a 2x2 block, so nothing is blurred and no screen has to be
-// laid out again. A real 1280x720 layout can come later without touching the
-// rest of the firmware.
+// strip is drawn on the 1280x720 panel at twice the size, 960x640, against
+// the left edge with a black band above and below, and touches are mapped
+// back the same way. Each LVGL pixel becomes a 2x2 block, so nothing is
+// blurred and no screen has to be laid out again.
+//
+// The 320 pixels that leaves on the right are the side panel
+// (side_panel_tab5.cpp), drawn at the panel's own resolution. A touch belongs
+// to whichever of the two it first came down on, until the finger lifts.
 #if defined(BOARD_TAB5)
 
 #include "display.h"
 
 #include "app_config.h"
+#include "display_power.h"
+#include "side_panel_view.h"
 
 #include <M5Unified.h>
 #include <esp_heap_caps.h>
@@ -23,7 +28,7 @@
 static constexpr int PANEL_W = 1280;
 static constexpr int PANEL_H = 720;
 static constexpr int SCALE   = 2;
-static constexpr int OFF_X   = (PANEL_W - DISPLAY_W_PX * SCALE) / 2;   // 160
+static constexpr int OFF_X   = 0;
 static constexpr int OFF_Y   = (PANEL_H - DISPLAY_H_PX * SCALE) / 2;   // 40
 
 static void (*touch_activity_callback)() = nullptr;
@@ -150,6 +155,10 @@ static void dropPressForGesture() {
 
 static constexpr uint8_t TOUCH_POINTS_READ = 2;
 
+// Which half of the panel the finger now down first touched.
+enum TouchOwner : uint8_t { TOUCH_NOBODY, TOUCH_UI, TOUCH_SIDE, TOUCH_SIDE_IGNORED };
+static TouchOwner touch_owner = TOUCH_NOBODY;
+
 static void lvgl_touch(lv_indev_drv_t *drv, lv_indev_data_t *data) {
   lgfx::touch_point_t tp[TOUCH_POINTS_READ];
   const uint8_t points = M5.Display.getTouch(tp, TOUCH_POINTS_READ);
@@ -157,6 +166,23 @@ static void lvgl_touch(lv_indev_drv_t *drv, lv_indev_data_t *data) {
   if (gesture && !touch_held_by_gesture) dropPressForGesture();
   touch_held_by_gesture = gesture;
   if (gesture) {
+    data->state = LV_INDEV_STATE_REL;
+    if (touch_activity_callback) touch_activity_callback();
+    return;
+  }
+  if (points > 0 && touch_owner == TOUCH_NOBODY) {
+    if ((int)tp[0].x < SIDE_COL_X) {
+      touch_owner = TOUCH_UI;
+    } else {
+      // A touch on a dark screen only wakes it: nobody presses a button they
+      // cannot see.
+      touch_owner = displayIsOff() ? TOUCH_SIDE_IGNORED : TOUCH_SIDE;
+    }
+  }
+  if (points > 0 && touch_owner != TOUCH_UI) {
+    if (touch_owner == TOUCH_SIDE) {
+      sidePanelViewTouch(true, (int)tp[0].x - SIDE_COL_X, (int)tp[0].y);
+    }
     data->state = LV_INDEV_STATE_REL;
     if (touch_activity_callback) touch_activity_callback();
     return;
@@ -176,6 +202,8 @@ static void lvgl_touch(lv_indev_drv_t *drv, lv_indev_data_t *data) {
     data->point.y = y;
     if (touch_activity_callback) touch_activity_callback();
   } else {
+    if (touch_owner == TOUCH_SIDE) sidePanelViewTouch(false, 0, 0);
+    touch_owner = TOUCH_NOBODY;
     data->state = LV_INDEV_STATE_REL;
   }
 }
@@ -225,6 +253,8 @@ bool displayHardwareBegin(void (*touch_activity_cb)()) {
   indev_drv.read_cb = lvgl_touch;
   indev_drv.feedback_cb = touchFeedback;
   lv_indev_drv_register(&indev_drv);
+
+  sidePanelViewBegin();
 
   return true;
 }

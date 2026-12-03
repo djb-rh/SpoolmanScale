@@ -27,6 +27,9 @@
 #include "bambu/bambu_tag.h"
 #include "snapmaker/snapmaker_scan.h"
 #include "hardware/display_power.h"
+#if defined(BOARD_TAB5)
+#include "hardware/side_panel_view.h"
+#endif
 #include "hardware/nfc.h"
 #include "hardware/scale.h"
 #include "hardware/scale_state.h"
@@ -490,6 +493,9 @@ void appLoop() {
   perfUiDone();
   renderBenchTick();
   screenshotTick();
+#if defined(BOARD_TAB5)
+  sidePanelViewTick();
+#endif
   perfSection("prefs");
   prefsDeferWrites(false);
   prefsFlush();

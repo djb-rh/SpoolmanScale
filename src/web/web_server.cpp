@@ -18,6 +18,10 @@
 #include "web/web_pages.h"
 #include "web/web_portal.h"
 #include "web/web_shell.h"
+#if defined(BOARD_TAB5)
+#include "services/side_panel.h"
+#include "web/web_side_panel.h"
+#endif
 
 // ArduinoJson has to come after lang.h anywhere the T() macro is in scope.
 // Nothing here includes lang.h, so the plain include is safe.
@@ -137,6 +141,11 @@ static bool remoteLinkNeedsServer() {
 // that state, so nothing becomes reachable that the switch was meant to
 // close.
 static bool serverShouldRun() {
+#if defined(BOARD_TAB5)
+  // A side panel with a source set is fed over this socket, on the same terms
+  // as the remote link: the switch still shuts every page and every setting.
+  if (wifi_ok && sidePanelSource()[0]) return true;
+#endif
   return wifi_ok && (webMasterEnabled() || remoteLinkNeedsServer());
 }
 
@@ -244,6 +253,9 @@ static void registerRoutes() {
 
   registerAssetRoutes(ota_server);
   registerStaticRoutes(ota_server);
+#if defined(BOARD_TAB5)
+  registerSidePanelRoutes(ota_server);
+#endif
 
   // Every page and every endpoint it owns, straight from the one table. The
   // page route itself is wrapped here so the gate check and the chrome happen
