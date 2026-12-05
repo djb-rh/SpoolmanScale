@@ -15,7 +15,7 @@
 //  The scale knows nothing about what the cards mean. A home automation
 //  server pushes them (POST /api/panel, see web/web_side_panel.cpp) and decides
 //  what is worth showing: a printer bed that still has a print on it, a spool
-//  that is running low. A button, when pressed, sends an empty POST back to
+//  that is running low. A button, when pressed, sends a short POST back to
 //  the machine the cards came from, to a path that came with the card.
 //
 //  One address may feed the panel, stored on the scale. Nothing is accepted

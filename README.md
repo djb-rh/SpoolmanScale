@@ -10,6 +10,11 @@
 
 ### *One Scale to rule them all.*
 
+> [!NOTE]
+> **You are on the `tab5` branch of a fork:** SpoolmanScale ported to the M5Stack Tab5, with an M5 Unit RFID2 and a Unit Weight I2C. Start with **[TAB5.md](TAB5.md)**.
+>
+> Everything below is the original project's README, unchanged. Its downloads, Web Flasher and build guide are for the WT32-SC01 Plus and do not apply to the Tab5.
+
 [![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/K3KmKnrWhP)
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/formfollowsfunction)
 
