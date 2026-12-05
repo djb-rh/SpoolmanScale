@@ -1,0 +1,163 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 690' width='1100' height='690' font-family='Helvetica, Arial, sans-serif'>
+<rect width='1100' height='690' fill='#ffffff'/>
+<text x='40' y='40' font-size='22' text-anchor='start' font-weight='bold' fill='#111111'>Tab5 M5-Bus socket: the four connections the scale needs</text>
+<text x='40' y='64' font-size='15' text-anchor='start' font-weight='normal' fill='#6b6b6b'>All 30 pins are shown with M5Stack's names. Only the four in heavy boxes are used.</text>
+<text x='278.0' y='98' font-size='13' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>odd</text>
+<text x='322.0' y='98' font-size='13' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>even</text>
+<rect x='250' y='104' width='100' height='456' rx='6' fill='#f1f1f1' stroke='#111111' stroke-width='1.5'/>
+<rect x='258' y='110.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='3.5'/>
+<text x='278.0' y='127' font-size='14' text-anchor='middle' font-weight='bold' fill='#111111'>1</text>
+<rect x='94' y='109.0' width='150' height='26' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='169.0' y='127' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>pin 1:  GND</text>
+<rect x='302' y='110.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='127' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>2</text>
+<text x='356' y='127' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G16</text>
+<rect x='258' y='140.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='157' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>3</text>
+<text x='244' y='157' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>GND</text>
+<rect x='302' y='140.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='157' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>4</text>
+<text x='356' y='157' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G17</text>
+<rect x='258' y='170.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='187' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>5</text>
+<text x='244' y='187' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>GND</text>
+<rect x='302' y='170.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='187' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>6</text>
+<text x='356' y='187' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>RST</text>
+<rect x='258' y='200.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='217' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>7</text>
+<text x='244' y='217' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G18</text>
+<rect x='302' y='200.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='217' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>8</text>
+<text x='356' y='217' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G45</text>
+<rect x='258' y='230.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='247' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>9</text>
+<text x='244' y='247' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G19</text>
+<rect x='302' y='230.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='247' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>10</text>
+<text x='356' y='247' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G52</text>
+<rect x='258' y='260.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='277' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>11</text>
+<text x='244' y='277' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G5</text>
+<rect x='302' y='260.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='277' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>12</text>
+<text x='356' y='277' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>3V3</text>
+<rect x='258' y='290.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='307' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>13</text>
+<text x='244' y='307' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G38</text>
+<rect x='302' y='290.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='307' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>14</text>
+<text x='356' y='307' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G37</text>
+<rect x='258' y='320.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='337' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>15</text>
+<text x='244' y='337' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G7</text>
+<rect x='302' y='320.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='337' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>16</text>
+<text x='356' y='337' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G6</text>
+<rect x='258' y='350.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='367' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>17</text>
+<text x='244' y='367' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G31  internal bus</text>
+<rect x='302' y='350.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='367' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>18</text>
+<text x='356' y='367' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G32  internal bus</text>
+<rect x='258' y='380.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='397' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>19</text>
+<text x='244' y='397' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G3</text>
+<rect x='302' y='380.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='3.5'/>
+<text x='322.0' y='397' font-size='14' text-anchor='middle' font-weight='bold' fill='#111111'>20</text>
+<rect x='356' y='379.0' width='150' height='26' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='431.0' y='397' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>pin 20:  SCL  (G4)</text>
+<rect x='258' y='410.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='427' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>21</text>
+<text x='244' y='427' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G2</text>
+<rect x='302' y='410.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='3.5'/>
+<text x='322.0' y='427' font-size='14' text-anchor='middle' font-weight='bold' fill='#111111'>22</text>
+<rect x='356' y='409.0' width='150' height='26' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='431.0' y='427' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>pin 22:  SDA  (G48)</text>
+<rect x='258' y='440.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='457' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>23</text>
+<text x='244' y='457' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>G47</text>
+<rect x='302' y='440.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='457' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>24</text>
+<text x='356' y='457' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G35</text>
+<rect x='258' y='470.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='487' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>25</text>
+<text x='244' y='487' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>HVIN</text>
+<rect x='302' y='470.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='487' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>26</text>
+<text x='356' y='487' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>G51</text>
+<rect x='258' y='500.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='517' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>27</text>
+<text x='244' y='517' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>HVIN</text>
+<rect x='302' y='500.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='3.5'/>
+<text x='322.0' y='517' font-size='14' text-anchor='middle' font-weight='bold' fill='#111111'>28</text>
+<rect x='356' y='499.0' width='150' height='26' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='431.0' y='517' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>pin 28:  5 V out</text>
+<rect x='258' y='530.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='278.0' y='547' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>29</text>
+<text x='244' y='547' font-size='14' text-anchor='end' font-weight='normal' fill='#6b6b6b'>HVIN</text>
+<rect x='302' y='530.0' width='40' height='24' rx='3' fill='#ffffff' stroke='#111111' stroke-width='1'/>
+<text x='322.0' y='547' font-size='14' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>30</text>
+<text x='356' y='547' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>BAT</text>
+<rect x='800' y='104' width='262' height='164' rx='8' fill='#f1f1f1' stroke='#111111' stroke-width='2'/>
+<text x='931.0' y='130' font-size='17' text-anchor='middle' font-weight='bold' fill='#111111'>M5 Unit RFID2</text>
+<text x='931.0' y='149' font-size='13' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>tag reader, I2C address 0x28</text>
+<line x1='692' y1='176' x2='800' y2='176' stroke='#111111' stroke-width='2.5'/>
+<circle cx='800' cy='176' r='4.5' fill='#111111'/>
+<text x='814' y='181' font-size='15' text-anchor='start' font-weight='bold' fill='#111111'>GND</text>
+<text x='862' y='181' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>black wire</text>
+<rect x='560' y='164' width='132' height='24' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='626.0' y='181' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>to pin 1</text>
+<line x1='692' y1='202' x2='800' y2='202' stroke='#111111' stroke-width='2.5'/>
+<circle cx='800' cy='202' r='4.5' fill='#111111'/>
+<text x='814' y='207' font-size='15' text-anchor='start' font-weight='bold' fill='#111111'>5 V</text>
+<text x='862' y='207' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>red wire</text>
+<rect x='560' y='190' width='132' height='24' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='626.0' y='207' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>to pin 28</text>
+<line x1='692' y1='228' x2='800' y2='228' stroke='#111111' stroke-width='2.5'/>
+<circle cx='800' cy='228' r='4.5' fill='#111111'/>
+<text x='814' y='233' font-size='15' text-anchor='start' font-weight='bold' fill='#111111'>SDA</text>
+<text x='862' y='233' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>yellow wire</text>
+<rect x='560' y='216' width='132' height='24' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='626.0' y='233' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>to pin 22</text>
+<line x1='692' y1='254' x2='800' y2='254' stroke='#111111' stroke-width='2.5'/>
+<circle cx='800' cy='254' r='4.5' fill='#111111'/>
+<text x='814' y='259' font-size='15' text-anchor='start' font-weight='bold' fill='#111111'>SCL</text>
+<text x='862' y='259' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>white wire</text>
+<rect x='560' y='242' width='132' height='24' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='626.0' y='259' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>to pin 20</text>
+<rect x='800' y='318' width='262' height='190' rx='8' fill='#f1f1f1' stroke='#111111' stroke-width='2'/>
+<text x='931.0' y='344' font-size='17' text-anchor='middle' font-weight='bold' fill='#111111'>M5 Unit Weight I2C</text>
+<text x='931.0' y='363' font-size='13' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>load cell amplifier, I2C address 0x26</text>
+<line x1='692' y1='390' x2='800' y2='390' stroke='#111111' stroke-width='2.5'/>
+<circle cx='800' cy='390' r='4.5' fill='#111111'/>
+<text x='814' y='395' font-size='15' text-anchor='start' font-weight='bold' fill='#111111'>GND</text>
+<text x='862' y='395' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>black wire</text>
+<rect x='560' y='378' width='132' height='24' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='626.0' y='395' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>to pin 1</text>
+<line x1='692' y1='416' x2='800' y2='416' stroke='#111111' stroke-width='2.5'/>
+<circle cx='800' cy='416' r='4.5' fill='#111111'/>
+<text x='814' y='421' font-size='15' text-anchor='start' font-weight='bold' fill='#111111'>5 V</text>
+<text x='862' y='421' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>red wire</text>
+<rect x='560' y='404' width='132' height='24' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='626.0' y='421' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>to pin 28</text>
+<line x1='692' y1='442' x2='800' y2='442' stroke='#111111' stroke-width='2.5'/>
+<circle cx='800' cy='442' r='4.5' fill='#111111'/>
+<text x='814' y='447' font-size='15' text-anchor='start' font-weight='bold' fill='#111111'>SDA</text>
+<text x='862' y='447' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>yellow wire</text>
+<rect x='560' y='430' width='132' height='24' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='626.0' y='447' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>to pin 22</text>
+<line x1='692' y1='468' x2='800' y2='468' stroke='#111111' stroke-width='2.5'/>
+<circle cx='800' cy='468' r='4.5' fill='#111111'/>
+<text x='814' y='473' font-size='15' text-anchor='start' font-weight='bold' fill='#111111'>SCL</text>
+<text x='862' y='473' font-size='14' text-anchor='start' font-weight='normal' fill='#6b6b6b'>white wire</text>
+<rect x='560' y='456' width='132' height='24' rx='5' fill='#ffffff' stroke='#111111' stroke-width='3'/>
+<text x='626.0' y='473' font-size='15' text-anchor='middle' font-weight='bold' fill='#111111'>to pin 20</text>
+<text x='931.0' y='496' font-size='13' text-anchor='middle' font-weight='normal' fill='#6b6b6b'>load cell: to the unit's own terminals</text>
+<text x='560' y='96' font-size='13' text-anchor='start' font-weight='normal' fill='#6b6b6b'>Grove cable of each unit</text>
+<text x='40' y='588' font-size='14' text-anchor='start' font-weight='normal' fill='#111111'>Each of the four pins takes two wires, one from each unit.</text>
+<text x='40' y='609' font-size='14' text-anchor='start' font-weight='normal' fill='#111111'>Pins 3 and 5 are ground as well; any of the three will do.</text>
+<text x='40' y='630' font-size='14' text-anchor='start' font-weight='normal' fill='#111111'>Pins 17 and 18 are the tablet's own internal bus (the touch screen is on it): leave them unconnected.</text>
+<text x='40' y='651' font-size='14' text-anchor='start' font-weight='normal' fill='#111111'>Pin 28 is a 5 V output that the firmware switches on at start-up. It does not power the tablet.</text>
+<text x='40' y='672' font-size='14' text-anchor='start' font-weight='normal' fill='#111111'>For where pin 1 sits on the socket, see M5Stack's pin map: docs.m5stack.com/en/core/Tab5</text>
+</svg>

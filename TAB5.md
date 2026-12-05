@@ -12,7 +12,8 @@ on your network can fill with status cards and buttons (see [below](#the-side-pa
 > [!NOTE]
 > This is a personal port, built for and tested on one scale. It is based on upstream **v0.8.3**; upstream's
 > `dev` branch has moved on a long way since and this branch has not been rebased onto it yet. Upstream supports
-> the WT32-SC01 Plus only, so please do not take Tab5 problems to the upstream project.
+> the WT32-SC01 Plus only, so please bring Tab5 problems to
+> [this fork's issues](https://github.com/djb-rh/SpoolmanScale/issues) and not to the upstream project.
 
 ## What you need
 
@@ -31,27 +32,83 @@ model that is licensed for personal use only, so I cannot share it.
 ## Wiring
 
 Both units sit on one I2C bus at 100 kHz. The firmware looks for them in two places when it starts and uses
-whichever answers, so the same build serves both:
+whichever answers, so the same firmware serves both.
 
-| Where | SDA | SCL | Power |
+### On the M5-Bus socket (the built scale)
+
+The 30-pin socket on the back of the tablet needs **four** connections, and each of them takes one wire from
+each unit:
+
+| M5-Bus pin | M5Stack's name | Used as | Wire on each unit's Grove cable |
 |---|---|---|---|
-| **M5-Bus socket** (30 pins, on the back) | G48, pin 22 | G4, pin 20 | the socket's 5 V and ground pins |
-| **Port A** (the red Grove socket on the side) | G53, yellow | G54, white | from the Grove cable |
+| **1** | GND | Ground (pins 3 and 5 are ground too) | black |
+| **20** | G4 | SCL, the I2C clock | white |
+| **22** | G48 | SDA, the I2C data | yellow |
+| **28** | 5V | 5 V out to both units | red |
 
-The M5-Bus pins are tried first, then Port A. Port A needs a hub or a Y cable because there are two units and
-one socket. The start-up log says which one was found: `I2C_EXT on the M5-Bus plug (G48/G4)` or
-`I2C_EXT on Port A (G53/G54)`.
+Nothing else on the socket is connected.
 
-Both places are fed by the same switched 5 V rail, which the firmware turns on at start-up. Pins 17 and 18 of
-the M5-Bus socket are the tablet's own internal bus (the touch screen is on it); leave those alone.
+<img src="images/tab5_m5bus_wiring.svg" alt="The Tab5's 30-pin M5-Bus socket with all pins named. Pin 1 is ground, pin 20 (G4) is SCL, pin 22 (G48) is SDA and pin 28 is 5 V out; each goes to both the Unit RFID2 and the Unit Weight I2C." width="900">
 
-## Building and flashing
+- Pin 28 is a 5 V output that the firmware switches on at start-up. It is the same switched rail that feeds
+  Port A, and it does not power the tablet.
+- Pins 17 and 18 (G31 and G32) are the tablet's own internal bus, with the touch screen on it. Leave them
+  unconnected.
+- The pin numbers and names are from [M5Stack's pin map](https://docs.m5stack.com/en/core/Tab5), which also
+  shows where pin 1 sits on the socket.
+- The load cell goes to the weight unit's own terminals, not to the tablet.
 
-There is no ready-made firmware file to download yet, so you build it yourself with
-[PlatformIO](https://platformio.org/). The first build downloads the ESP32-P4 toolchain and takes a while.
+### On Port A (the bench)
+
+The red Grove socket on the side carries the same bus: SDA on G53 (yellow), SCL on G54 (white), plus 5 V and
+ground. There are two units and one socket, so this needs a Grove hub or a Y cable.
+
+The M5-Bus pins are tried first, then Port A. The start-up log says which one was found:
+`I2C_EXT on the M5-Bus plug (G48/G4)` or `I2C_EXT on Port A (G53/G54)`.
+
+## Flashing
+
+Each [release](https://github.com/djb-rh/SpoolmanScale/releases/latest) carries two files:
+
+| File | For | Where it goes |
+|---|---|---|
+| `SpoolmanScale-Tab5-<version>-full.bin` | A tablet that has never run this firmware | Over USB, at address `0x0` |
+| `SpoolmanScale-Tab5-<version>-update.bin` | A scale that already runs it | Over Wi-Fi, or over USB at address `0x10000` |
+
+**First flash, over USB.** You need Espressif's [esptool](https://docs.espressif.com/projects/esptool/)
+(`pip install esptool`, version 5 or later). Plug the Tab5 into your computer with a USB-C cable, then:
 
 ```bash
-git clone -b tab5 https://github.com/djb-rh/SpoolmanScale.git
+esptool --chip esp32p4 write-flash 0x0 SpoolmanScale-Tab5-v0.8.3-tab5.1-full.bin
+```
+
+This replaces whatever is on the tablet, M5's demo included, and clears any settings from an earlier
+SpoolmanScale. The full file is the four parts PlatformIO writes (boot loader, partition table, boot
+selector, firmware) laid end to end at their addresses. I have flashed the four parts separately many times;
+I have not yet flashed them as this one file.
+
+**Updates** keep your settings. Over Wi-Fi, switch on maintenance in the scale's web settings and either
+upload the update file on the firmware page, or use the script from this repository, which needs nothing but
+Python:
+
+```bash
+tools/ota_upload.py spoolmanscale.local SpoolmanScale-Tab5-v0.8.3-tab5.1-update.bin
+```
+
+The Tab5's Wi-Fi link tends to drop a large upload that arrives in one burst, and the script sends it in
+small paced pieces. Run it from a machine on a cable if yours is on poor Wi-Fi. Or over USB:
+
+```bash
+esptool --chip esp32p4 write-flash 0x10000 SpoolmanScale-Tab5-v0.8.3-tab5.1-update.bin
+```
+
+### Building it yourself
+
+With [PlatformIO](https://platformio.org/); the first build downloads the ESP32-P4 toolchain and takes a
+while.
+
+```bash
+git clone https://github.com/djb-rh/SpoolmanScale.git
 ```
 
 ```bash
@@ -62,40 +119,24 @@ cd SpoolmanScale
 pio run -e tab5
 ```
 
-**First flash, over USB.** Plug the Tab5 into your computer with a USB-C cable and write all four parts. This
-replaces whatever is on the tablet, M5's demo included:
-
 ```bash
 pio run -e tab5 -t upload
 ```
 
-On my tablet this once left the USB port unresponsive afterwards, and pressing the reset button brought it
-back. Should `upload` not work for you, the same thing by hand, with the `esptool` that PlatformIO installed
-(replace the port with yours):
+`upload` writes all four parts over USB. On my tablet it once left the USB port unresponsive afterwards, and
+pressing the reset button brought it back. The same thing by hand, with the `esptool` that PlatformIO
+installed (replace the port with yours):
 
 ```bash
 ~/.platformio/penv/bin/esptool --chip esp32p4 --port /dev/cu.usbmodem101 -b 921600 write-flash 0x2000 .pio/build/tab5/bootloader.bin 0x8000 .pio/build/tab5/partitions.bin 0xe000 ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin 0x10000 .pio/build/tab5/firmware.bin
 ```
 
-**Later updates** only need the last of the four, over USB:
-
-```bash
-~/.platformio/penv/bin/esptool --chip esp32p4 --port /dev/cu.usbmodem101 -b 921600 write-flash 0x10000 .pio/build/tab5/firmware.bin
-```
-
-or over Wi-Fi, with the scale's maintenance switch on in its web settings:
-
-```bash
-tools/ota_upload.py spoolmanscale.local .pio/build/tab5/firmware.bin
-```
-
-The firmware page's own file upload works too, but the Tab5's Wi-Fi link tends to drop a large upload that
-arrives in one burst, and the script sends it in small paced pieces. Run it from a machine on a cable if yours
-is on poor Wi-Fi.
+The build also leaves the two release files in `.pio/build/tab5/`: `firmware.factory.bin` is the full file
+and `firmware.bin` the update.
 
 > [!WARNING]
 > **Do not use "Update via GitHub" on a Tab5**, on the device or in the web interface. It still looks at the
-> upstream project's releases, which are built for the ESP32-S3 in the WT32-SC01 Plus. As far as I can tell
+> upstream project's releases, not at this fork's, and those are built for the ESP32-S3 in the WT32-SC01 Plus. As far as I can tell
 > from the code the P4 refuses such an image and carries on with the old one, but I have not tried it. The
 > upstream Web Flasher does not apply to the Tab5 either.
 
@@ -277,6 +318,7 @@ Everything board-specific sits behind `BOARD_TAB5`; the original drivers are fen
 | `src/services/ble_service_off.cpp` | Stands in for Bluetooth |
 | `src/services/side_panel.*`, `src/hardware/side_panel_tab5.cpp`, `src/web/web_side_panel.*` | The side panel |
 | `tools/ota_upload.py` | The paced Wi-Fi uploader |
+| `tools/tab5_wiring_svg.py` | Draws the wiring diagram above |
 
 ## Licence and thanks
 
