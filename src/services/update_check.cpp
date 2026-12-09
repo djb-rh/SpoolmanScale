@@ -27,8 +27,16 @@ namespace {
 // per hour and IP, which users behind carrier grade NAT share, and its answer
 // for the release list is over a hundred kilobytes. This file is a few hundred
 // bytes and has no rate limit.
+//
+// The Tab5 port's file sits in its fork's default branch, written by
+// tools/tab5_release.sh: the same shape, a different place.
+#if defined(BOARD_TAB5)
+constexpr const char* VERSION_URL =
+  "https://raw.githubusercontent.com/djb-rh/SpoolmanScale/tab5/version_tab5.json";
+#else
 constexpr const char* VERSION_URL =
   "https://niko11111.github.io/SpoolmanScale/version.json";
+#endif
 
 // The first check waits until the boot is long over. Display, NFC, scale and
 // the backend are all up well before this, and the heap has settled.
@@ -95,8 +103,15 @@ volatile uint32_t s_found_size = 0;
 unsigned long s_due_ms = 0;
 bool s_scheduled = false;
 
-void updateCheckTask(void* arg) {
-  (void)arg;
+// The request itself, in a function of its own that returns. It used to be the
+// body of updateCheckTask(), which ends with vTaskDelete(NULL): that call does
+// not return, so the destructors of the client, the connection and the document
+// declared there never ran. The HTTPClient keeps the socket open after end()
+// for reuse and stops it only in its destructor, so the TLS session and the
+// socket stayed open, and every check lost them: about 35 kB a day. A board
+// that deep-sleeps starts afresh before it matters; the Tab5 never sleeps and
+// ran out after a week. The same fix as upstream's 08b4e78.
+static void runUpdateCheck() {
 
   WiFiClientSecure client;
   githubTrust(client);
@@ -104,8 +119,6 @@ void updateCheckTask(void* arg) {
 
   if (!http.begin(client, VERSION_URL)) {
     s_result = RES_FAIL_BEGIN;
-    s_task_running = false;
-    vTaskDelete(NULL);
     return;
   }
 
@@ -120,8 +133,6 @@ void updateCheckTask(void* arg) {
     Serial.printf("[upd] HTTP %d\n", code);
     s_result = RES_FAIL_HTTP;
     http.end();
-    s_task_running = false;
-    vTaskDelete(NULL);
     return;
   }
 
@@ -135,8 +146,6 @@ void updateCheckTask(void* arg) {
   if (err) {
     Serial.printf("[upd] JSON error: %s\n", err.c_str());
     s_result = RES_FAIL_JSON;
-    s_task_running = false;
-    vTaskDelete(NULL);
     return;
   }
 
@@ -159,8 +168,6 @@ void updateCheckTask(void* arg) {
 
   if (!tag || tag[0] == '\0') {
     s_result = RES_FAIL_JSON;
-    s_task_running = false;
-    vTaskDelete(NULL);
     return;
   }
 
@@ -188,8 +195,19 @@ void updateCheckTask(void* arg) {
   if ((uint32_t)now > TIME_IS_SYNCED) s_persist_epoch = (uint32_t)now;
 
   // Published last. Everything the tick needs is in place by now.
-  s_result = (remote > installed) ? RES_AVAILABLE : RES_UP_TO_DATE;
+  // Newer, and for this board: a tag for another one is not an update here,
+  // whatever its number.
+  s_result = (remote > installed && versionIsForThisBoard(s_found_version))
+               ? RES_AVAILABLE : RES_UP_TO_DATE;
+}
 
+
+void updateCheckTask(void* arg) {
+  (void)arg;
+  runUpdateCheck();
+  // Only now, with the client, the connection and the document destroyed. The
+  // guard keeps the next check from starting while they still hold their
+  // memory, so it drops after them and not with the result.
   s_task_running = false;
   vTaskDelete(NULL);
 }
@@ -250,6 +268,8 @@ void updateCheckRestoreBadge() {
   const char* stored = stored_s.c_str();
   if (stored[0] == '\0') return;
   if (parseVersion(stored) <= parseVersion(FW_VERSION)) return;
+  // What a build that still looked at another board's releases remembered.
+  if (!versionIsForThisBoard(stored)) return;
 
   strncpy(gh_latest_version, stored, sizeof(gh_latest_version) - 1);
   gh_latest_version[sizeof(gh_latest_version) - 1] = '\0';

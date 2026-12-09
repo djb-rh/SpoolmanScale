@@ -1,6 +1,13 @@
 #pragma once
 
+// A port's own builds count up behind the upstream version they are made
+// from: "v0.8.3-tab5.2" is the second Tab5 build of v0.8.3. The tag of the
+// release on the fork is the same string (see services/github_release.cpp).
+#if defined(BOARD_TAB5)
+#define FW_VERSION  "v0.8.3-tab5.2"
+#else
 #define FW_VERSION  "v0.8.3"
+#endif
 #define DONATION_URL "ko-fi.com/formfollowsfunction"
 
 // Backlight PWM duty on GPIO45, 8 bit, straight through to LovyanGFX. Not a

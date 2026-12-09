@@ -12,15 +12,35 @@
 
 #include "hardware/sd_logger.h"
 #include "services/ota_state.h"
+#include "services/version_compare.h"
 
+// Where this board's releases are published. The Tab5 port lives in a fork,
+// and the original project's releases are images for another chip.
+#if defined(BOARD_TAB5)
+#define GH_REPO "djb-rh/SpoolmanScale"
+#else
 #define GH_REPO "Niko11111/SpoolmanScale"
-// The release asset the device flashes, see githubFlashTag().
-#define GH_IMAGE_ASSET "SpoolmanScale.bin"
+#endif
+
+// The release asset the device flashes for a tag, see githubFlashTag(). The
+// fork's carries the tag in its name, next to a second file for a first
+// flash over USB.
+#define GH_ASSET_NAME_MAX 80
+static void imageAssetName(const char *tag, char *out, size_t out_len) {
+#if defined(BOARD_TAB5)
+  snprintf(out, out_len, "SpoolmanScale-Tab5-%s-update.bin", tag ? tag : "");
+#else
+  (void)tag;
+  snprintf(out, out_len, "%s", "SpoolmanScale.bin");
+#endif
+}
 
 // The image's size out of a release's asset list.
 static uint32_t imageSizeOf(JsonVariantConst rel) {
+  char want[GH_ASSET_NAME_MAX];
+  imageAssetName(rel["tag_name"] | "", want, sizeof(want));
   for (JsonObjectConst a : rel["assets"].as<JsonArrayConst>())
-    if (strcmp(a["name"] | "", GH_IMAGE_ASSET) == 0) return a["size"] | 0u;
+    if (strcmp(a["name"] | "", want) == 0) return a["size"] | 0u;
   return 0;
 }
 
@@ -281,6 +301,13 @@ bool githubFlashTag(const char *tag, const char *sha256_hex,
     if (err && err_len) snprintf(err, err_len, "%s", "Bad tag");
     return false;
   }
+  // A release for another board is an image for another chip. Refused here,
+  // in the one place every way of starting a download comes through.
+  if (!versionIsForThisBoard(tag)) {
+    logSDf("OTA: %s refused - not a build for this board", tag);
+    if (err && err_len) snprintf(err, err_len, "%s", "Not a build for this board");
+    return false;
+  }
   const bool check_sha = (sha256_hex && strlen(sha256_hex) == 64);
 
   // Keeps the background check from opening a second TLS connection while the
@@ -299,7 +326,10 @@ bool githubFlashTag(const char *tag, const char *sha256_hex,
   // that works for both kinds.
   String url = "https://github.com/" GH_REPO "/releases/download/";
   url += tag;
-  url += "/" GH_IMAGE_ASSET;
+  char asset[GH_ASSET_NAME_MAX];
+  imageAssetName(tag, asset, sizeof(asset));
+  url += "/";
+  url += asset;
   Serial.printf("GitHub OTA URL: %s\n", url.c_str());
   http.begin(client, url);
   http.addHeader("User-Agent", "SpoolmanScale-ESP32");

@@ -79,7 +79,7 @@ Each [release](https://github.com/djb-rh/SpoolmanScale/releases/latest) carries 
 (`pip install esptool`, version 5 or later). Plug the Tab5 into your computer with a USB-C cable, then:
 
 ```bash
-esptool --chip esp32p4 write-flash 0x0 SpoolmanScale-Tab5-v0.8.3-tab5.1-full.bin
+esptool --chip esp32p4 write-flash 0x0 SpoolmanScale-Tab5-v0.8.3-tab5.2-full.bin
 ```
 
 This replaces whatever is on the tablet, M5's demo included, and clears any settings from an earlier
@@ -92,14 +92,14 @@ upload the update file on the firmware page, or use the script from this reposit
 Python:
 
 ```bash
-tools/ota_upload.py spoolmanscale.local SpoolmanScale-Tab5-v0.8.3-tab5.1-update.bin
+tools/ota_upload.py spoolmanscale.local SpoolmanScale-Tab5-v0.8.3-tab5.2-update.bin
 ```
 
 The Tab5's Wi-Fi link tends to drop a large upload that arrives in one burst, and the script sends it in
 small paced pieces. Run it from a machine on a cable if yours is on poor Wi-Fi. Or over USB:
 
 ```bash
-esptool --chip esp32p4 write-flash 0x10000 SpoolmanScale-Tab5-v0.8.3-tab5.1-update.bin
+esptool --chip esp32p4 write-flash 0x10000 SpoolmanScale-Tab5-v0.8.3-tab5.2-update.bin
 ```
 
 ### Building it yourself
@@ -134,11 +134,18 @@ installed (replace the port with yours):
 The build also leaves the two release files in `.pio/build/tab5/`: `firmware.factory.bin` is the full file
 and `firmware.bin` the update.
 
+**Update via GitHub.** From build 2 (`v0.8.3-tab5.2`) on, the scale's own update check and the
+"Update via GitHub" buttons, on the device and in the web interface, look at this fork's releases and fetch
+the update file from them. A Tab5 build refuses any release that is not a Tab5 build, so the original
+project's images, which are for another chip, cannot get onto it this way.
+
 > [!WARNING]
-> **Do not use "Update via GitHub" on a Tab5**, on the device or in the web interface. It still looks at the
-> upstream project's releases, not at this fork's, and those are built for the ESP32-S3 in the WT32-SC01 Plus. As far as I can tell
-> from the code the P4 refuses such an image and carries on with the old one, but I have not tried it. The
-> upstream Web Flasher does not apply to the Tab5 either.
+> **Build 1 (`v0.8.3-tab5.1`) still looks at the original project's releases.** Do not use "Update via
+> GitHub" on it, even though it offers an update. Move to build 2 or later with the update file, as described
+> above. The upstream Web Flasher does not apply to the Tab5 at all.
+
+Tab5 builds are numbered behind the upstream version they are made from: `v0.8.3-tab5.2` is the second Tab5
+build of v0.8.3.
 
 The tablet's Wi-Fi comes from its second chip, an ESP32-C6. The one tested here runs co-processor firmware
 2.12.13; I have not tried this build against the older version the tablet shipped with.
@@ -162,7 +169,8 @@ Seen working on my scale: start-up, touch, every screen I use, Wi-Fi, Spoolman, 
 | Bluetooth label printing | **Not available.** The Bluetooth library upstream uses does not build for the ESP32-P4 |
 | SD card logging | **Not available.** The Tab5's card slot is wired differently and is not used; the log goes to internal memory and can be read in the browser as usual |
 | Deep sleep | **Not available.** The sleep timeout turns the backlight off and everything keeps running; a touch or a spool set down brings it back |
-| Update via GitHub, Web Flasher | **Do not use**, see above |
+| Update via GitHub | From this fork's releases, from build 2 on. See the warning above for build 1 |
+| Web Flasher | Does not apply; it is for the other board |
 | Writing NTAG tags | In the code, **not tested** |
 | FilaMan and BamBuddy | Unchanged code, **not tested** on this board |
 | MIFARE Classic and NTAG stickers from other makers | **Not tested** |
@@ -319,6 +327,7 @@ Everything board-specific sits behind `BOARD_TAB5`; the original drivers are fen
 | `src/services/side_panel.*`, `src/hardware/side_panel_tab5.cpp`, `src/web/web_side_panel.*` | The side panel |
 | `tools/ota_upload.py` | The paced Wi-Fi uploader |
 | `tools/tab5_wiring_svg.py` | Draws the wiring diagram above |
+| `tools/tab5_release.sh`, `version_tab5.json` | Stages a release; the version file is what the scales' update check reads |
 
 ## Licence and thanks
 

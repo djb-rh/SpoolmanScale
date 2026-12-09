@@ -21,6 +21,8 @@
 #define BACKEND_JOB_PRIORITY      1
 #define BACKEND_JOB_CORE          0
 #define BACKEND_JOB_MIN_HEAP      60000
+// At most one "postponed" line in this long.
+#define BACKEND_JOB_POSTPONED_LOG_MS 10000UL
 
 // The same allocator the lookup path uses: the inventory goes into PSRAM,
 // not into the 320 kB the rest of the firmware shares. Static, because the
@@ -114,7 +116,14 @@ bool backendJobStartList(bool allow_archived, const JsonDocument* filter,
   // Checked here rather than inside the task: the stack comes out of the
   // heap the moment the task is created.
   if (ESP.getFreeHeap() < BACKEND_JOB_MIN_HEAP) {
-    logSDf("Backend job: postponed, heap %u", (unsigned)ESP.getFreeHeap());
+    // Said once in a while, not every time: a lookup that is waiting asks
+    // again on every pass of the loop, and a line for each of those filled
+    // the whole log within a second and left the loop doing little else.
+    static unsigned long said_ms = 0;
+    if (!said_ms || millis() - said_ms >= BACKEND_JOB_POSTPONED_LOG_MS) {
+      said_ms = millis() ? millis() : 1;
+      logSDf("Backend job: postponed, heap %u", (unsigned)ESP.getFreeHeap());
+    }
     return false;
   }
   s_doc.clear();

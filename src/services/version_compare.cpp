@@ -26,7 +26,23 @@ constexpr int BETA_COUNTER_MAX = 998;
 constexpr uint64_t WEIGHT_MAJOR = 1000000000ULL;
 constexpr uint64_t WEIGHT_MINOR = 1000000ULL;
 constexpr uint64_t WEIGHT_PATCH = 1000ULL;
+
+// A port's build counter, "v0.8.3-tab5.2": below everything else, so the
+// next upstream version outranks every port build of the one before it, and
+// a tag without the mark counts as build 0.
+constexpr char     PORT_MARK[]      = "-tab5.";
+constexpr uint64_t WEIGHT_UPSTREAM  = 1000ULL;
+constexpr int      PORT_BUILD_MAX   = 999;
 }  // namespace
+
+bool versionIsForThisBoard(const char* v) {
+  const bool marked = v && strstr(v, PORT_MARK) != nullptr;
+#if defined(BOARD_TAB5)
+  return marked;
+#else
+  return v && !marked;
+#endif
+}
 
 uint64_t parseVersion(const char* v) {
   if (!v) return 0;
@@ -55,8 +71,18 @@ uint64_t parseVersion(const char* v) {
   if (minor < 0) minor = 0;
   if (patch < 0) patch = 0;
 
-  return (uint64_t)major * WEIGHT_MAJOR
-       + (uint64_t)minor * WEIGHT_MINOR
-       + (uint64_t)patch * WEIGHT_PATCH
-       + beta;
+  uint64_t build = 0;
+  const char* m = strstr(v, PORT_MARK);
+  if (m) {
+    int n = 0;
+    if (sscanf(m + sizeof(PORT_MARK) - 1, "%d", &n) == 1 && n > 0 && n <= PORT_BUILD_MAX) {
+      build = (uint64_t)n;
+    }
+  }
+
+  return ((uint64_t)major * WEIGHT_MAJOR
+        + (uint64_t)minor * WEIGHT_MINOR
+        + (uint64_t)patch * WEIGHT_PATCH
+        + beta) * WEIGHT_UPSTREAM
+       + build;
 }
